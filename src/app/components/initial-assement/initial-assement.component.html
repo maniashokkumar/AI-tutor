@@ -1,0 +1,27 @@
+<div class="bottom-sheet">
+    <div class="drag-handle"></div>
+    <div class="icon-wrapper">
+        <span class="icon">📊</span>
+    </div>
+    <h2>Initial Assessment</h2>
+    <p>
+        Based on this initial assessment result, our AI system will calculate your progress and personalize your
+        learning path.
+    </p>
+    <div class="info-note">
+        <span class="note-icon">ℹ️</span>
+        <span>This step is mandatory to continue.</span>
+    </div>
+    <div class="subject-selection">
+        <div class="subject-card english" (click)="onStart('english')">
+            <div class="card-icon">🧩</div>
+            <div class="card-title">English</div>
+            <div class="card-desc">Literacy test</div>
+        </div>
+        <div class="subject-card math" (click)="onStart('math')">
+            <div class="card-icon">📐</div>
+            <div class="card-title">Maths</div>
+            <div class="card-desc">Quick Calculation</div>
+        </div>
+    </div>
+</div>

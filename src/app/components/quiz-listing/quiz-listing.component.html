@@ -1,0 +1,177 @@
+<div class="quiz-container">
+    <!-- Background Elements -->
+    <div class="bg-glow"></div>
+    <div class="bg-mesh"></div>
+
+    <!-- Header -->
+    <div class="header">
+        <button class="back-btn" (click)="goBack()">
+            <span class="icon">←</span>
+        </button>
+        <h2>MATH QUIZ</h2>
+        <div class="timer" *ngIf="quizStarted && !quizCompleted">
+            <span class="icon">⏱️</span>
+            {{ formatTime(timeElapsed) }}
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" *ngIf="isLoading">
+        <div class="loading-spinner"></div>
+        <p>Loading quiz questions...</p>
+    </div>
+
+    <!-- Error Screen -->
+    <div class="error-screen" *ngIf="loadError && !isLoading">
+        <div class="error-icon">⚠️</div>
+        <h3>Error Loading Quiz</h3>
+        <p>{{ loadError }}</p>
+        <button class="retry-btn" (click)="fetchQuestions()">Retry</button>
+        <button class="back-btn-error" (click)="goBack()">Back to Dashboard</button>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div class="quiz-screen" *ngIf="quizStarted && !quizCompleted && !isLoading && !loadError">
+        <!-- Progress Bar -->
+        <div class="progress-section">
+            <div class="progress-bar">
+                <div class="progress-fill" [style.width.%]="((currentQuestionIndex + 1) / questions.length) * 100">
+                </div>
+            </div>
+            <span class="progress-text">Question {{ currentQuestionIndex + 1 }} of {{ questions.length }}</span>
+        </div>
+
+        <!-- Question Card -->
+        <div class="question-card">
+            <div class="question-number">Q{{ currentQuestionIndex + 1 }}</div>
+            <h3 class="question-text">{{ currentQuestion.q }}</h3>
+
+            <div class="answer-display">
+                {{ currentAnswer !== null ? currentAnswer : '?' }}
+            </div>
+        </div>
+
+        <!-- Custom Number Keypad -->
+        <div class="keypad">
+            <div class="keypad-row">
+                <button class="key-btn" (click)="addDigit('1')">1</button>
+                <button class="key-btn" (click)="addDigit('2')">2</button>
+                <button class="key-btn" (click)="addDigit('3')">3</button>
+            </div>
+            <div class="keypad-row">
+                <button class="key-btn" (click)="addDigit('4')">4</button>
+                <button class="key-btn" (click)="addDigit('5')">5</button>
+                <button class="key-btn" (click)="addDigit('6')">6</button>
+            </div>
+            <div class="keypad-row">
+                <button class="key-btn" (click)="addDigit('7')">7</button>
+                <button class="key-btn" (click)="addDigit('8')">8</button>
+                <button class="key-btn" (click)="addDigit('9')">9</button>
+            </div>
+            <div class="keypad-row">
+                <button class="key-btn clear-btn" (click)="clearAnswer()">Clear</button>
+                <button class="key-btn" (click)="addDigit('0')">0</button>
+                <button class="key-btn delete-btn" (click)="deleteDigit()">⌫</button>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="nav-buttons">
+            <button class="nav-btn prev-btn" (click)="previousQuestion()" [disabled]="currentQuestionIndex === 0">
+                ← Previous
+            </button>
+
+            <button class="nav-btn next-btn" (click)="nextQuestion()"
+                *ngIf="currentQuestionIndex < questions.length - 1">
+                Next →
+            </button>
+
+            <button class="nav-btn submit-btn" (click)="submitQuiz()"
+                *ngIf="currentQuestionIndex === questions.length - 1">
+                Submit Quiz
+            </button>
+        </div>
+    </div>
+
+    <!-- Evaluation Loading Screen -->
+    <div class="loading-screen" *ngIf="isEvaluating">
+        <div class="loading-spinner"></div>
+        <p>Evaluating your performance...</p>
+    </div>
+
+    <!-- Results Screen -->
+    <div class="results-screen" *ngIf="quizCompleted && !isEvaluating">
+        <div class="results-card">
+            <div class="trophy-icon">🏆</div>
+            <h2>Quiz Completed!</h2>
+
+            <div class="score-display">
+                <div class="score-circle">
+                    <span class="score-value">{{ evaluationResult ? evaluationResult.correct_answers : score }}</span>
+                    <span class="score-total">/{{ questions.length }}</span>
+                </div>
+                <div class="grade-badge" *ngIf="evaluationResult">
+                    Grade: {{ evaluationResult.grade }}
+                </div>
+            </div>
+
+            <!-- Detailed Stats from API -->
+            <div class="detailed-stats" *ngIf="evaluationResult">
+                <div class="stat-row">
+                    <div class="stat-box">
+                        <span class="label">Accuracy</span>
+                        <span class="value">{{ evaluationResult.accuracy_percent }}%</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="label">Speed</span>
+                        <span class="value">{{ evaluationResult.questions_per_minute }} q/m</span>
+                    </div>
+                </div>
+
+                <div class="suggestion-box">
+                    <h4>💡 Suggestion</h4>
+                    <p>{{ evaluationResult.suggestion }}</p>
+                </div>
+
+                <div class="weak-areas" *ngIf="evaluationResult.weakest_topic">
+                    <h4>⚠️ Focus Area</h4>
+                    <p>You need more practice in <strong>{{ evaluationResult.weakest_topic }}</strong></p>
+                </div>
+            </div>
+
+            <!-- Basic Stats Grid (Fallback) -->
+            <div class="stats-grid" *ngIf="!evaluationResult">
+                <div class="stat-item">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value">{{ score }}</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">❌</div>
+                    <div class="stat-value">{{ questions.length - score }}</div>
+                    <div class="stat-label">Incorrect</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-value">{{ formatTime(timeElapsed) }}</div>
+                    <div class="stat-label">Time</div>
+                </div>
+            </div>
+
+            <div class="results-info">
+                <p><strong>Roll Number:</strong> {{ rollNumber }}</p>
+                <p class="save-note">✓ Results saved to your profile</p>
+                <p class="error-note" *ngIf="evaluationError">{{ evaluationError }}</p>
+            </div>
+
+            <div class="action-buttons">
+                <button class="action-btn retry-btn" (click)="retakeQuiz()">
+                    Retake Quiz
+                </button>
+                <button class="action-btn home-btn" (click)="goBack()">
+                    Back to Dashboard
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

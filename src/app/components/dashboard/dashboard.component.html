@@ -1,0 +1,111 @@
+<div class="dashboard-container">
+    <!-- Background Elements for Glassmorphism -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <!-- Top Bar -->
+    <div class="top-bar glass-panel">
+        <div class="user-info">
+            <div class="avatar-placeholder">U</div>
+            <div class="greeting">
+                <span class="label">Hello,</span>
+                <span class="username">User</span>
+            </div>
+        </div>
+        <div class="stats-group">
+            <div class="stat-pill">
+                <span class="icon">🔥</span> {{userStats.streak}}
+            </div>
+            <div class="stat-pill">
+                <span class="icon">💎</span> {{userStats.coins}}
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-content">
+        <!-- Today's Challenge -->
+        <section class="section">
+            <div class="section-header">
+                <h3>Today's Challenge</h3>
+                <span class="see-all">See All</span>
+            </div>
+            <div class="challenge-grid">
+                <div class="challenge-card puzzle-card">
+                    <div class="card-content">
+                        <span class="card-icon">🧩</span>
+                        <span class="card-title">English</span>
+                        <span class="card-subtitle">Literacy test</span>
+                    </div>
+                    <div class="play-btn">Play</div>
+                </div>
+
+                <div class="challenge-card math-card">
+                    <div class="card-content">
+                        <span class="card-icon">📐</span>
+                        <span class="card-title">Math</span>
+                        <span class="card-subtitle">Quick Calculation</span>
+                    </div>
+                    <div class="play-btn">Play</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Duels -->
+        <!-- <section class="section">
+            <div class="section-header">
+                <h3>Duels Arena</h3>
+            </div>
+            <div class="duels-scroll">
+                <div class="duel-card glass-panel" *ngFor="let duel of duels">
+                    <div class="duel-icon-wrapper">
+                        <span class="duel-icon">{{duel.icon}}</span>
+                    </div>
+                    <span class="duel-name">{{duel.name}}</span>
+                    <span class="duel-status">Ready</span>
+                </div>
+            </div>
+        </section> -->
+
+        <!-- Game Modes -->
+        <section class="section">
+            <div class="section-header">
+                <h3>Recommended Games</h3>
+            </div>
+            <div class="game-modes-list">
+                <div class="game-mode-card glass-panel" *ngFor="let mode of gameModes">
+                    <div class="mode-info">
+                        <span class="mode-tag">{{mode.tag}}</span>
+                        <h4>{{mode.title}}</h4>
+                        <p>{{mode.subtitle}}</p>
+                    </div>
+                    <div class="action-arrow">→</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav-dock glass-panel">
+        <div class="nav-item active" (click)="navigateTo('dashboard')">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Home</span>
+        </div>
+        <div class="nav-item" (click)="navigateTo('leader-board')">
+            <span class="nav-icon">🏆</span>
+            <span class="nav-label">Leaderboard</span>
+        </div>
+        <div class="nav-item" (click)="navigateTo('personal-stats')">
+            <span class="nav-icon">📊</span>
+            <span class="nav-label">Stats</span>
+        </div>
+        <div class="nav-item">
+            <span class="nav-icon">⚙️</span>
+            <span class="nav-label">More</span>
+        </div>
+    </div>
+
+    <!-- Initial Assessment Popup Overlay -->
+    <div class="popup-overlay" *ngIf="showAssessmentPopup">
+        <app-initial-assement (startAssessment)="onAssessmentStart($event)"></app-initial-assement>
+    </div>
+</div>

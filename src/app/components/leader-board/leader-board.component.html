@@ -1,0 +1,76 @@
+<div class="leaderboard-container">
+    <!-- Background Elements -->
+    <div class="bg-glow"></div>
+    <div class="bg-mesh"></div>
+
+    <!-- Header -->
+    <div class="header">
+        <button class="back-btn" (click)="goBack()">
+            <span class="icon">←</span>
+        </button>
+        <h2>LEADERBOARD</h2>
+        <div class="filter-pill">Weekly ▼</div>
+    </div>
+
+    <!-- Podium Section -->
+    <div class="podium-section">
+        <!-- Rank 2 -->
+        <div class="podium-item rank-2">
+            <div class="glow-effect"></div>
+            <div class="avatar-wrapper">
+                <div class="avatar-placeholder">N</div>
+                <div class="rank-badge">2</div>
+            </div>
+            <span class="name">{{topThree[1].name}}</span>
+            <span class="points">{{topThree[1].points}}</span>
+            <div class="pedestal"></div>
+        </div>
+
+        <!-- Rank 1 -->
+        <div class="podium-item rank-1">
+            <div class="glow-effect"></div>
+            <div class="crown-icon">👑</div>
+            <div class="avatar-wrapper">
+                <div class="avatar-placeholder">R</div>
+                <div class="rank-badge">1</div>
+            </div>
+            <span class="name">{{topThree[0].name}}</span>
+            <span class="points">{{topThree[0].points}}</span>
+            <div class="pedestal"></div>
+        </div>
+
+        <!-- Rank 3 -->
+        <div class="podium-item rank-3">
+            <div class="glow-effect"></div>
+            <div class="avatar-wrapper">
+                <div class="avatar-placeholder">T</div>
+                <div class="rank-badge">3</div>
+            </div>
+            <span class="name">{{topThree[2].name}}</span>
+            <span class="points">{{topThree[2].points}}</span>
+            <div class="pedestal"></div>
+        </div>
+    </div>
+
+    <!-- List Section -->
+    <div class="list-section">
+        <div class="list-card">
+            <div class="list-item" *ngFor="let user of otherUsers; let i = index"
+                [style.animation-delay]="i * 0.05 + 's'" [class.is-me]="user.name === 'You'">
+                <span class="rank">{{user.rank}}</span>
+                <div class="user-details">
+                    <div class="avatar-mini">{{user.name.charAt(0)}}</div>
+                    <div class="info">
+                        <span class="username">{{user.name}}</span>
+                        <span class="user-points">🟡 {{user.points}} pts</span>
+                    </div>
+                </div>
+                <div class="trend" [ngClass]="user.trend || 'neutral'">
+                    <span *ngIf="user.trend === 'up'">+{{user.trendValue}} ▲</span>
+                    <span *ngIf="user.trend === 'down'">-{{user.trendValue}} ▼</span>
+                    <span *ngIf="user.trend === 'neutral'">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
