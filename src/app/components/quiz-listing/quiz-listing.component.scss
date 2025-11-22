@@ -458,6 +458,7 @@
 
         .score-display {
             margin-bottom: 32px;
+            position: relative;
 
             .score-circle {
                 width: 150px;
@@ -481,6 +482,95 @@
                 .score-total {
                     font-size: 1.2rem;
                     color: rgba(15, 15, 19, 0.7);
+                }
+            }
+
+            .grade-badge {
+                position: absolute;
+                top: 0;
+                right: 20px;
+                background: linear-gradient(135deg, #FFD700, #FFA500);
+                color: #000;
+                padding: 6px 12px;
+                border-radius: 20px;
+                font-weight: 800;
+                font-size: 0.9rem;
+                box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+                transform: rotate(10deg);
+            }
+        }
+
+        .detailed-stats {
+            margin-bottom: 24px;
+
+            .stat-row {
+                display: flex;
+                gap: 12px;
+                margin-bottom: 16px;
+
+                .stat-box {
+                    flex: 1;
+                    background: rgba(255, 255, 255, 0.05);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 16px;
+                    padding: 16px;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+
+                    .label {
+                        font-size: 0.8rem;
+                        color: #a0a0a0;
+                        margin-bottom: 4px;
+                    }
+
+                    .value {
+                        font-size: 1.2rem;
+                        font-weight: 700;
+                        color: #fff;
+                    }
+                }
+            }
+
+            .suggestion-box {
+                background: rgba(184, 180, 240, 0.1);
+                border: 1px solid rgba(184, 180, 240, 0.2);
+                border-radius: 16px;
+                padding: 16px;
+                margin-bottom: 16px;
+                text-align: left;
+
+                h4 {
+                    margin: 0 0 8px 0;
+                    color: #b8b4f0;
+                    font-size: 0.95rem;
+                }
+
+                p {
+                    margin: 0;
+                    font-size: 0.9rem;
+                    color: #e0e0e0;
+                    line-height: 1.4;
+                }
+            }
+
+            .weak-areas {
+                background: rgba(244, 67, 54, 0.1);
+                border: 1px solid rgba(244, 67, 54, 0.2);
+                border-radius: 16px;
+                padding: 16px;
+                text-align: left;
+
+                h4 {
+                    margin: 0 0 8px 0;
+                    color: #ff8a80;
+                    font-size: 0.95rem;
+                }
+
+                p {
+                    margin: 0;
+                    font-size: 0.9rem;
+                    color: #e0e0e0;
                 }
             }
         }
@@ -533,6 +623,12 @@
             .save-note {
                 color: #4caf50;
                 font-weight: 600;
+            }
+
+            .error-note {
+                color: #ff5252;
+                font-size: 0.85rem;
+                margin-top: 8px;
             }
         }
 
